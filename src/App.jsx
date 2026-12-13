@@ -682,19 +682,19 @@ function OurGallerySection() {
 
       <div className="gallery-bento">
         <figure className="gallery-frame frame-large">
-          <img src="/foto4.jpeg" alt="Momen Mempelai 1" />
+          <img src={`${import.meta.env.BASE_URL}foto4.jpeg`} alt="Momen Mempelai 1" />
         </figure>
         <figure className="gallery-frame frame-small">
-          <img src="/foto1.jpeg" alt="Momen Mempelai 2" />
+          <img src={`${import.meta.env.BASE_URL}foto1.jpeg`} alt="Momen Mempelai 2" />
         </figure>
 
         <GalleryPlaneTrail className="trail-in-gap" />
 
         <figure className="gallery-frame frame-small frame-row2-left">
-          <img src="/foto6.jpeg" alt="Momen Mempelai 3" />
+          <img src={`${import.meta.env.BASE_URL}foto6.jpeg`} alt="Momen Mempelai 3" />
         </figure>
         <figure className="gallery-frame frame-large frame-row2-right">
-          <img src="/foto3.jpeg" alt="Momen Mempelai 4" />
+          <img src={`${import.meta.env.BASE_URL}foto3.jpeg`} alt="Momen Mempelai 4" />
         </figure>
       </div>
     </div>
@@ -773,7 +773,7 @@ export default function App() {
 
   return (
     <div className="invitation-wrapper">
-      <audio ref={audioRef} src="/lagu2.mpeg" loop preload="auto" />
+      <audio ref={audioRef} src={`${import.meta.env.BASE_URL}lagu2.mpeg`} loop preload="auto" />
 
       <button
         type="button"
@@ -798,7 +798,7 @@ export default function App() {
             <p className="subtitle slow-text t-delay-1">THE WEDDING OF</p>
 
             <img
-              src="/foto5.jpeg"
+              src={`${import.meta.env.BASE_URL}foto5.jpeg`}
               alt="Foto Mempelai"
               className="cover-photo"
             />
@@ -854,7 +854,7 @@ export default function App() {
 
             <div className="card-inner">
               <img
-                src="/foto2.jpeg"
+                src={`${import.meta.env.BASE_URL}foto2.jpeg`}
                 alt="Pasangan Pengantin"
                 className="couple-photo"
               />
