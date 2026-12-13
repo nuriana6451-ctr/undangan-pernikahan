@@ -1,0 +1,923 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --pink-soft: #fff0f5;
+  --pink-blush: #ffd6e4;
+  --red-accent: #b91c3c;
+  --red-deep: #88132a;
+  --white: #ffffff;
+  --text-dark: #3b1721;
+  --text-muted: #7a4957;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  background: linear-gradient(180deg, var(--pink-soft) 0%, var(--pink-blush) 100%);
+  color: var(--text-dark);
+  line-height: 1.6;
+}
+
+.invitation-wrapper {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Tombol kontrol lagu melayang di pojok kanan bawah */
+.music-float-btn {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid var(--pink-blush);
+  background: var(--red-deep);
+  color: var(--white);
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 50;
+  box-shadow: 0 6px 16px rgba(136, 19, 42, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.music-float-btn:hover {
+  transform: scale(1.06);
+  background: var(--red-accent);
+}
+
+.music-float-btn.is-playing span {
+  display: inline-block;
+  animation: musicSpin 4s linear infinite;
+}
+
+@keyframes musicSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.cover-screen {
+  position: relative;
+  overflow: hidden;
+  max-width: 460px;
+  width: 100%;
+  margin: auto;
+  background: var(--white);
+  border: 2px solid var(--pink-blush);
+  border-radius: 22px;
+  padding: 46px 26px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(185, 28, 60, 0.1);
+}
+
+.card-inner {
+  position: relative;
+  z-index: 3;
+}
+
+/* Kartu & bacaan diam dulu sampai masuk ke layar saat di-scroll */
+.scroll-reveal-card {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal-card.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-reveal-card .slow-text {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scroll-reveal-card.is-visible .slow-text {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Sampul tetap langsung muncul perlahan saat dibuka */
+.cover-visible .slow-text {
+  opacity: 0;
+  animation: slowTextAppear 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.scroll-reveal-card.is-visible .slow-text.t-delay-1,
+.cover-visible .slow-text.t-delay-1 {
+  transition-delay: 0.18s;
+  animation-delay: 0.18s;
+}
+
+.scroll-reveal-card.is-visible .slow-text.t-delay-2,
+.cover-visible .slow-text.t-delay-2 {
+  transition-delay: 0.38s;
+  animation-delay: 0.38s;
+}
+
+.scroll-reveal-card.is-visible .slow-text.t-delay-3,
+.cover-visible .slow-text.t-delay-3 {
+  transition-delay: 0.58s;
+  animation-delay: 0.58s;
+}
+
+.scroll-reveal-card.is-visible .slow-text.t-delay-4,
+.cover-visible .slow-text.t-delay-4 {
+  transition-delay: 0.78s;
+  animation-delay: 0.78s;
+}
+
+.scroll-reveal-card.is-visible .slow-text.t-delay-5,
+.cover-visible .slow-text.t-delay-5 {
+  transition-delay: 0.98s;
+  animation-delay: 0.98s;
+}
+
+@keyframes slowTextAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Rangkaian bunga anggrek rimbun yang menetap & bergoyang pelan */
+.orchid-cluster {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orchid-cluster.bottom-right {
+  bottom: -14px;
+  right: -14px;
+  transform-origin: 88% 88%;
+  animation: orchidSwayBR 6.5s ease-in-out infinite;
+}
+
+.orchid-cluster.top-left {
+  top: -14px;
+  left: -14px;
+  transform-origin: 88% 88%;
+  animation: orchidSwayTL 7s ease-in-out infinite;
+}
+
+.orchid-cluster.top-right {
+  top: -14px;
+  right: -14px;
+  transform-origin: 88% 88%;
+  animation: orchidSwayTR 6.8s ease-in-out infinite;
+}
+
+.orchid-cluster.bottom-left {
+  bottom: -14px;
+  left: -14px;
+  transform-origin: 88% 88%;
+  animation: orchidSwayBL 7.2s ease-in-out infinite;
+}
+
+@keyframes orchidSwayBR {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+  }
+  50% {
+    transform: rotate(-3.5deg) scale(1.025);
+  }
+}
+
+@keyframes orchidSwayTL {
+  0%, 100% {
+    transform: rotate(180deg) scale(1);
+  }
+  50% {
+    transform: rotate(176.5deg) scale(1.025);
+  }
+}
+
+@keyframes orchidSwayTR {
+  0%, 100% {
+    transform: rotate(-90deg) scale(1);
+  }
+  50% {
+    transform: rotate(-93.5deg) scale(1.025);
+  }
+}
+
+@keyframes orchidSwayBL {
+  0%, 100% {
+    transform: rotate(90deg) scale(1);
+  }
+  50% {
+    transform: rotate(86.5deg) scale(1.025);
+  }
+}
+
+/* Kupu-kupu estetik pink & maroon yang mengepak & melayang di tiap halaman */
+.scattered-butterflies-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.butterfly-wrapper {
+  position: absolute;
+  width: 40px;
+  height: 34px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.butterfly-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 3px 6px rgba(109, 14, 33, 0.14));
+}
+
+.wing-left {
+  transform-origin: 27px 24px;
+  animation: flapLeft 0.75s ease-in-out infinite;
+}
+
+.wing-right {
+  transform-origin: 29px 24px;
+  animation: flapRight 0.75s ease-in-out infinite;
+}
+
+@keyframes flapLeft {
+  0%, 100% {
+    transform: rotateY(0deg) rotate(-6deg);
+  }
+  50% {
+    transform: rotateY(58deg) rotate(8deg);
+  }
+}
+
+@keyframes flapRight {
+  0%, 100% {
+    transform: rotateY(0deg) rotate(6deg);
+  }
+  50% {
+    transform: rotateY(-58deg) rotate(-8deg);
+  }
+}
+
+.bf-1 {
+  top: 22px;
+  right: 26px;
+  animation: butterflyFloatA 5.8s ease-in-out infinite;
+}
+
+.bf-2 {
+  bottom: 64px;
+  left: 18px;
+  width: 34px;
+  height: 29px;
+  animation: butterflyFloatB 6.6s ease-in-out infinite;
+}
+
+.bf-3 {
+  top: 68px;
+  left: 20px;
+  width: 36px;
+  height: 31px;
+  animation: butterflyFloatB 6.2s ease-in-out infinite;
+}
+
+.bf-4 {
+  bottom: 28px;
+  right: 24px;
+  width: 38px;
+  height: 32px;
+  animation: butterflyFloatA 5.4s ease-in-out infinite;
+}
+
+@keyframes butterflyFloatA {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(14deg);
+  }
+  50% {
+    transform: translate(-8px, -10px) rotate(22deg);
+  }
+}
+
+@keyframes butterflyFloatB {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(-14deg);
+  }
+  50% {
+    transform: translate(8px, -9px) rotate(-6deg);
+  }
+}
+
+/* Love-love pemanis tersebar acak di semua halaman/kartu */
+.scattered-hearts-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.cute-love-doodle {
+  position: absolute;
+  width: 22px;
+  height: 20px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.hl-1 {
+  top: 26px;
+  right: 22px;
+  width: 21px;
+  height: 19px;
+  transform: rotate(18deg);
+}
+
+.hl-2 {
+  top: 74px;
+  left: 16px;
+  width: 18px;
+  height: 16px;
+  transform: rotate(-22deg);
+}
+
+.hl-3 {
+  bottom: 84px;
+  left: 22px;
+  width: 20px;
+  height: 18px;
+  transform: rotate(-14deg);
+}
+
+.hl-4 {
+  bottom: 42px;
+  right: 76px;
+  width: 17px;
+  height: 15px;
+  transform: rotate(24deg);
+}
+
+.hl-5 {
+  top: 34px;
+  left: 28px;
+  width: 19px;
+  height: 17px;
+  transform: rotate(-16deg);
+}
+
+.hl-6 {
+  top: 112px;
+  right: 16px;
+  width: 18px;
+  height: 16px;
+  transform: rotate(20deg);
+}
+
+.hl-7 {
+  bottom: 108px;
+  right: 20px;
+  width: 21px;
+  height: 19px;
+  transform: rotate(12deg);
+}
+
+.hl-8 {
+  bottom: 34px;
+  left: 72px;
+  width: 17px;
+  height: 15px;
+  transform: rotate(-25deg);
+}
+
+.subtitle {
+  font-size: 17px;
+  letter-spacing: 3.5px;
+  color: var(--red-accent);
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+.cover-photo {
+  width: 205px;
+  height: 205px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 4px solid var(--pink-blush);
+  box-shadow: 0 6px 18px rgba(185, 28, 60, 0.15);
+  margin: 10px auto 18px;
+  display: block;
+}
+
+.couple-photo {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 2px solid var(--pink-blush);
+  margin: 0 auto 18px;
+  display: block;
+}
+
+/* Nama mempelai satu-satu + nama orang tua kecil di bawahnya */
+.bride-groom-list {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 18px;
+}
+
+.person-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.person-name {
+  font-size: 25px;
+  line-height: 1.25;
+  color: var(--red-deep);
+  margin-bottom: 0;
+}
+
+.person-parents {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.ampersand-divider {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--red-accent);
+  margin: 2px 0;
+}
+
+.intro-message {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* Kalender Januari 2027 dengan pemanis atas, love doodle & pesawat bawah */
+.calendar-box {
+  position: relative;
+  background: rgba(255, 240, 245, 0.92);
+  border: 1px solid var(--pink-blush);
+  border-radius: 16px;
+  padding: 20px 14px 12px;
+  max-width: 390px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+
+.love-pos-1 {
+  top: 78px;
+  right: 14px;
+  transform: rotate(15deg);
+}
+
+.love-pos-2 {
+  top: 118px;
+  left: 12px;
+  width: 20px;
+  height: 18px;
+  transform: rotate(-18deg);
+}
+
+.love-pos-3 {
+  bottom: 72px;
+  right: 16px;
+  width: 22px;
+  height: 20px;
+  transform: rotate(12deg);
+}
+
+.love-pos-4 {
+  bottom: 62px;
+  left: 14px;
+  width: 19px;
+  height: 17px;
+  transform: rotate(-14deg);
+}
+
+.calendar-top-decor {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 6px;
+  margin-bottom: 8px;
+}
+
+.save-date-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transform: rotate(-4deg);
+}
+
+.save-date-line-1 {
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 1.2px;
+  color: var(--red-accent);
+  line-height: 1.1;
+}
+
+.save-date-line-2 {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  color: var(--red-deep);
+  line-height: 1.15;
+  margin-left: 20px;
+}
+
+.rings-decor-svg {
+  width: 102px;
+  height: 84px;
+  flex-shrink: 0;
+}
+
+.calendar-month {
+  position: relative;
+  z-index: 3;
+  font-size: 18px;
+  letter-spacing: 2px;
+  color: var(--red-deep);
+  margin-bottom: 12px;
+}
+
+.calendar-weekdays {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  font-size: 12.5px;
+  font-weight: bold;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.calendar-weekday.is-sunday,
+.calendar-day.is-sunday {
+  color: var(--red-accent);
+}
+
+.calendar-grid {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 8px;
+  column-gap: 4px;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.calendar-day {
+  position: relative;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.calendar-day.is-love-day span {
+  position: relative;
+  z-index: 2;
+  font-weight: 800;
+  color: var(--red-deep);
+}
+
+.love-circle-svg {
+  position: absolute;
+  width: 44px;
+  height: 40px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -48%) rotate(-6deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.plane-trail-svg {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 280px;
+  height: 58px;
+  margin: 6px auto 0;
+  display: block;
+}
+
+/* Our Gallery 2 baris dengan ukuran kotak besar & kecil yang rapat */
+.gallery-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.gallery-title {
+  font-size: 24px;
+  font-style: italic;
+  color: var(--red-deep);
+  margin-bottom: 12px;
+}
+
+.gallery-bento {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 10px;
+  align-items: start;
+}
+
+.gallery-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+  border: 2px solid var(--pink-blush);
+  background: var(--pink-soft);
+  box-shadow: 0 5px 14px rgba(185, 28, 60, 0.08);
+  margin: 0;
+}
+
+.frame-large {
+  height: 196px;
+}
+
+.frame-small {
+  height: 142px;
+}
+
+.frame-row2-left {
+  margin-top: 22px;
+}
+
+.frame-row2-right {
+  margin-top: -32px;
+}
+
+.gallery-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.gallery-plane-trail {
+  position: absolute;
+  top: 146px;
+  right: 4px;
+  width: 132px;
+  height: 48px;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.couple-names {
+  font-size: 24px;
+  margin-bottom: 6px;
+  color: var(--red-deep);
+}
+
+.wedding-date {
+  color: var(--text-muted);
+  margin-bottom: 22px;
+}
+
+.guest-box {
+  background: rgba(255, 240, 245, 0.92);
+  border: 1px dashed var(--red-accent);
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.guest-box span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.guest-box strong {
+  font-size: 18px;
+  color: var(--red-deep);
+}
+
+.main-content {
+  max-width: 540px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 40px;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  background: var(--white);
+  border: 1.5px solid var(--pink-blush);
+  border-radius: 18px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 8px 22px rgba(185, 28, 60, 0.06);
+}
+
+.ar-rum-card {
+  background: linear-gradient(180deg, var(--white) 0%, var(--pink-soft) 100%);
+  border: 1.5px solid var(--pink-blush);
+}
+
+.ar-rum-quote {
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--text-dark);
+  margin: 4px 0 14px;
+}
+
+.ar-rum-source {
+  display: inline-block;
+  font-size: 13.5px;
+  font-weight: bold;
+  color: var(--red-deep);
+  background: var(--pink-blush);
+  padding: 4px 14px;
+  border-radius: 999px;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+  color: var(--red-deep);
+}
+
+.card p {
+  color: var(--text-muted);
+}
+
+.event-item {
+  background: rgba(255, 240, 245, 0.92);
+  border: 1px solid var(--pink-blush);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 12px 0;
+}
+
+.event-item strong {
+  color: var(--red-accent);
+}
+
+/* Dua nama & nomor rekening di Amplop Digital */
+.gift-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.gift-account-item {
+  background: rgba(255, 240, 245, 0.94);
+  border: 1px solid var(--pink-blush);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.gift-account-label {
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--red-accent);
+}
+
+.gift-account-item p {
+  font-size: 15px;
+  color: var(--text-dark);
+}
+
+.gift-account-holder {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.gift-copy-btn {
+  margin-top: 8px;
+  padding: 9px 20px;
+  font-size: 13px;
+}
+
+.btn-primary,
+.btn-secondary {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-primary {
+  background-color: var(--red-accent);
+  color: var(--white);
+}
+
+.btn-secondary {
+  background-color: var(--pink-blush);
+  color: var(--red-deep);
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  opacity: 0.92;
+  transform: translateY(-1px);
+}
+
+.rsvp-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.rsvp-form input,
+.rsvp-form select,
+.rsvp-form textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #f2b6c9;
+  border-radius: 10px;
+  background-color: #fffdfd;
+  color: var(--text-dark);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.rsvp-form input:focus,
+.rsvp-form select:focus,
+.rsvp-form textarea:focus {
+  outline: 2px solid var(--red-accent);
+  border-color: var(--red-accent);
+}
+
+.wishes-list {
+  margin-top: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wish-item {
+  background: rgba(255, 240, 245, 0.92);
+  padding: 12px 14px;
+  border-radius: 10px;
+  border-left: 4px solid var(--red-accent);
+}
+
+.wish-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: var(--red-deep);
+  margin-bottom: 4px;
+}
